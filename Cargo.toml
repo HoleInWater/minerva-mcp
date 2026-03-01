@@ -1,0 +1,28 @@
+[package]
+name = "minerva-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "Model Context Protocol server for Minerva local LLM"
+license = "MIT"
+repository = "https://github.com/casonadams/minerva-mcp"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.11", features = ["json"] }
+axum = "0.7"
+tower = "0.4"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[dev-dependencies]
+mockito = "1"
+
+[[bin]]
+name = "minerva-mcp"
+path = "src/main.rs"
+
+[lib]
+name = "minerva_mcp"
+path = "src/lib.rs"
